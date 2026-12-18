@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d5c">
+<title>ملف المراجعة MSK — اختبر نفسك على الصور</title>
+<style>
+  :root{
+    --ink:#0f2233;--muted:#5b7186;--line:#dbe6f0;--brand:#0f6fa8;--brand2:#12a4a4;
+    --green:#12915a;--green-bg:#e7f7ee;--red:#c62828;--card:#fff;--radius:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+    background:linear-gradient(165deg,#eaf3fb 0%,#f6f9fc 45%,#eef7f4 100%);
+    color:var(--ink);min-height:100vh;padding:0 0 28px;font-size:17px;line-height:1.55;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 14px}
+  header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0 8px}
+  .toprow{display:flex;align-items:center;gap:10px;justify-content:space-between}
+  .brandmark{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--brand)}
+  .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2))}
+  .chip{font-size:13px;font-weight:700;color:#0b3f5c;background:#e6f1f8;border-radius:999px;padding:5px 12px;white-space:nowrap}
+  .bar{height:8px;border-radius:999px;background:#e3ebf3;overflow:hidden;margin-top:8px}
+  .bar>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .3s ease}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:0 8px 24px rgba(15,61,92,.07);padding:16px 14px;margin-top:14px}
+  .band{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#0f6fa8,#12a4a4);
+    color:#fff;border-radius:14px;padding:8px 12px;font-size:13px;font-weight:700}
+  .stage{position:relative;margin-top:12px;border-radius:14px;overflow:hidden;background:#fff;
+    border:1px solid #e2ecf5;min-height:120px;touch-action:none}
+  .stage img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+  .stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+  .stage .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
+  .tools{display:flex;gap:8px;margin-top:10px}
+  .tools .btn{margin-top:0}
+  .btn{display:block;width:100%;border:0;border-radius:16px;padding:15px 16px;font-size:17px;font-weight:800;
+    font-family:inherit;cursor:pointer;margin-top:12px;background:linear-gradient(90deg,#0f6fa8,#12a4a4);color:#fff;
+    box-shadow:0 6px 16px rgba(15,111,168,.25)}
+  .btn.ghost{background:#fff;color:#0d4d73;border:1.5px solid #cfe0ee;box-shadow:none}
+  .btn.small{padding:11px 12px;font-size:15px}
+  .btn:active{transform:translateY(1px)}
+  .hint{color:var(--muted);font-size:13px;margin-top:8px;text-align:center}
+  .answer{margin-top:14px;border-radius:16px;padding:14px;background:var(--green-bg);border:1.5px solid #b7e3c9}
+  .answer h2{margin:0 0 8px;font-size:20px;color:var(--green)}
+  .ansblock{background:#fff;border:1px solid #e7eff7;border-radius:12px;padding:10px 12px;margin-top:8px}
+  .ansblock .lbl{font-weight:700;direction:ltr;text-align:left;font-size:15px}
+  .ansblock .ns{direction:ltr;text-align:left;font-size:15px;color:#1a2f3f;margin-top:4px}
+  .ansblock .ns b{color:var(--brand)}
+  .pairs{list-style:none;padding:0;margin:6px 0 0}
+  .pairs li{direction:ltr;text-align:left;background:#fff;border:1px solid #e7eff7;border-radius:10px;padding:8px 10px;margin-bottom:6px;font-size:15px}
+  .pairs li b{color:#0d4d73}
+  .label{font-size:13px;font-weight:700;color:#0d4d73;margin:12px 0 4px}
+  .hero{text-align:center;padding:24px 12px 4px}
+  .hero .badge{display:inline-block;background:#e6f1f8;color:#0b3f5c;font-weight:700;font-size:13px;border-radius:999px;padding:6px 14px}
+  .hero h1{font-size:26px;margin:14px 0 6px;line-height:1.35}
+  .hero p{color:var(--muted);margin:0 auto;max-width:440px;font-size:16px}
+  .stats{display:flex;gap:10px;margin:18px 0 0;justify-content:center;flex-wrap:wrap}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;min-width:96px}
+  .stat b{display:block;font-size:20px;color:var(--brand)}
+  .stat span{font-size:12px;color:var(--muted)}
+  .review{list-style:none;padding:0;margin:10px 0 0}
+  .review li{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;background:#fff}
+  .review .n{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:26px;padding:0 6px;
+    border-radius:9px;background:#eaf3fb;color:var(--brand);font-weight:800;font-size:13px;margin-left:8px}
+  .review .m{direction:ltr;text-align:left;font-weight:700;font-size:15px;margin-top:6px}
+  .review .v{direction:ltr;text-align:left;font-size:14px;color:#25445c;margin-top:2px}
+  .encouragement{text-align:center;font-weight:700;color:#0d4d73;background:#eef7f4;border:1px dashed #b9dcd4;
+    border-radius:14px;padding:10px;margin-top:14px;font-size:15px}
+  .foot{text-align:center;color:#8ba0b2;font-size:12px;margin-top:16px}
+  .muted{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="top" id="topbar" hidden>
+  <div class="wrap">
+    <div class="toprow">
+      <div class="brandmark"><span class="dot"></span> MSK REVISION</div>
+      <div class="chip" id="counter"></div>
+      <div class="chip" id="revealed"></div>
+    </div>
+    <div class="bar"><i id="progress"></i></div>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<script>
+const ITEMS = [{"p": 7, "sec": "U", "img": "p07.webp", "lines": ["-Insertion of Trapezius muscle.", "-Origin of Deltoid muscle.", "N.S:", "1. Motor: Spinal Root of the accessory nerve.", "2. Proprioceptive: (C3,4).", "N.S: Axillary Nerve (C5,6)."], "pairs": [["Deltoid muscle", "Axillary nerve (C5, 6)."]], "w": 2000, "h": 1125}, {"p": 8, "sec": "U", "img": "p08.webp", "lines": ["-Origin of Pectoralis major", "(clavicular head).", "-Insertion of Subclavius muscle.", "N.S: Medial & Lateral Pectoral Nerves.", "N.S: Nerve to Subclavius."], "pairs": [], "w": 2000, "h": 1125}, {"p": 10, "sec": "U", "img": "p10.webp", "lines": ["-Insertion of Pectoralis Minor", "muscle. - N.S: Medial Pectoral Nerve", "-Common origin:", "* Short head of Biceps Brachii ms.", "*Coracobrachialis ms.", "- N.S: Musculocutaneous nerve."], "pairs": [["Biceps brachii", "Musculocutaneous nerve."], ["Coracobrachialis", "Musculocutaneous nerve."], ["Brachialis", "Musculocutaneous nerve. Radial nerve"]], "w": 2000, "h": 1125}, {"p": 11, "sec": "U", "img": "p11.webp", "lines": ["-Origin of Subscapularis", "muscle.", "- N.S: upper and lower", "subscapular nerves (C5,6).", "-Origin of Infraspinatus", "muscle.", "- N.S: Subscapular n.(C5.6)", "-Origin of Supraspinatus", "muscle.", "N.S: Suprascapular n. (C5,6)", "Suprascapular n. (C5,6)"], "pairs": [["Subscapularis", "Upper and Lower Subscapular nerves (C5,6)."], ["Supraspinatus", "Suprascapular nerve (C5,6)."], ["Infraspinatus", "Suprascapular nerve (C5,6)."]], "w": 2000, "h": 1125}, {"p": 12, "sec": "U", "img": "p12.webp", "lines": ["-Insertion of Trapezius muscle.", "- N.S: 1. Motor: spinal root of the accessory n.", "2. Proprioceptive: C3,4", "-Origin of Deltoid muscle.", "-N.S: Axillary Nerve."], "pairs": [["Deltoid muscle", "Axillary nerve (C5, 6)."]], "w": 2000, "h": 1125}, {"p": 13, "sec": "U", "img": "p13.webp", "lines": ["-Insertion of Serratus Anterior", "muscle.", "-N.S: Long thoracic nerve (C5,6,7)"], "pairs": [], "w": 2000, "h": 1125}, {"p": 14, "sec": "U", "img": "p14.webp", "lines": ["-Origin of Teres Minor", "muscle.", "-N.S: Axillary Nerve.", "-Origin of Teres Major", "muscle.", "-N.S: Lower Subscapular n.", "-Origin of Latissimus Dorsi", "muscle.", "-N.S: n. to lattisimus dorsi", "(Thoracodorsal n.)"], "pairs": [["Teres minor", "Axillary nerve."], ["Teres major", "Lower Subscapular nerve."]], "w": 2000, "h": 1125}, {"p": 15, "sec": "U", "img": "p15.webp", "lines": ["-Insertion of Levator", "Scapulae muscle.", "-N.S: Ventral rami of C3,4,5", "-Insertion of Rhomboidus", "Minor muscle.", "-N.S: Dorsal scapular nerve", "-Insertion of Rhomboidus", "Major muscle.", "-N.S: Dorsal Scapular n."], "pairs": [], "w": 2000, "h": 1125}, {"p": 16, "sec": "U", "img": "p16.webp", "lines": ["Origin of Long head of Biceps Brachii muscle.", "Origin of Long head of Triceps muscle", "N.S: Radial nerve.", "N.S:Musculocutaneous n."], "pairs": [["Biceps brachii", "Musculocutaneous nerve."], ["Triceps", "Radial nerve."]], "w": 2000, "h": 1125}, {"p": 18, "sec": "U", "img": "p18.webp", "lines": ["-Insertion of", "Infraspinatus muscle.", "-Insertion of", "Supraspinatus muscle.", "-Insertion of Teres", "Minor muscle."], "pairs": [["Teres minor", "Axillary nerve."], ["Supraspinatus", "Suprascapular nerve (C5,6)."], ["Infraspinatus", "Suprascapular nerve (C5,6)."]], "w": 2000, "h": 1125}, {"p": 19, "sec": "U", "img": "p19.webp", "lines": ["Supraspinatus muscle", "Infraspinatus muscle", "Teres minor muscle"], "pairs": [["Teres minor", "Axillary nerve."], ["Supraspinatus", "Suprascapular nerve (C5,6)."], ["Infraspinatus", "Suprascapular nerve (C5,6)."]], "w": 2000, "h": 1125}, {"p": 20, "sec": "U", "img": "p20.webp", "lines": ["-Insertion of Subscapularis muscle."], "pairs": [["Subscapularis", "Upper and Lower Subscapular nerves (C5,6)."]], "w": 2000, "h": 1125}, {"p": 21, "sec": "U", "img": "p21.webp", "lines": ["-Insertion of", "Pectoralis Major muscle.", "-Insertion of", "Teres Major muscle.", "-Insertion of", "Latissimus Dorsi muscle."], "pairs": [["Teres major", "Lower Subscapular nerve."]], "w": 2000, "h": 1125}, {"p": 22, "sec": "U", "img": "p22.webp", "lines": ["-Insertion of Coracobrachialis muscle.", "-Insertion of Deltoid muscle."], "pairs": [["Deltoid muscle", "Axillary nerve (C5, 6)."], ["Coracobrachialis", "Musculocutaneous nerve."], ["Brachialis", "Musculocutaneous nerve. Radial nerve"]], "w": 2000, "h": 1125}, {"p": 23, "sec": "U", "img": "p23.webp", "lines": ["Origin of Brachialis muscle", "-Origin of Lat. head of", "Triceps muscle.", "-Origin of Med. head of", "Triceps muscle."], "pairs": [["Brachialis", "Musculocutaneous nerve. Radial nerve"], ["Triceps", "Radial nerve."]], "w": 2000, "h": 1125}, {"p": 24, "sec": "U", "img": "p24.webp", "lines": ["-Origin of Brachioradialis", "muscle.", "-Origin of Extensor Carpi", "Radialis Longus muscle.", "-Origin of Anconeus", "muscle."], "pairs": [["Brachioradialis", "Radial nerve."], ["Extensor Carpi Radialis Longus", "Radial nerve."], ["Anconeus", "Radial nerve."]], "w": 2000, "h": 1125}, {"p": 26, "sec": "U", "img": "p26.webp", "lines": ["outline", "-Insertion of Brachialis", "muscle.", "-Origin of Flexor Digitorum", "Profundus muscle.", "Origin of Pronator", "Quadratus muscle."], "pairs": [["Brachialis", "Musculocutaneous nerve. Radial nerve"], ["Pronator quadratus", "Ant. Interosseous nerve"], ["Flexor Digitorum Profundus", "Ant. Interosseous nerve (its lat. Part) Ulnar nerve (its med. Part)."]], "w": 2000, "h": 1125}, {"p": 27, "sec": "U", "img": "p27.webp", "lines": ["-Insertion of Triceps muscle.", "-Insertion of Anconeus muscle."], "pairs": [["Triceps", "Radial nerve."], ["Anconeus", "Radial nerve."]], "w": 2000, "h": 1125}, {"p": 28, "sec": "U", "img": "p28.webp", "lines": ["-Origin of Abductor Pollicis", "Longus muscle.", "-Origin of Extensor Pollicis", "Longus muscle.", "-Origin of Extensor", "Indicis muscle."], "pairs": [], "w": 2000, "h": 1125}, {"p": 29, "sec": "U", "img": "p29.webp", "lines": ["-Origin of Supinator muscle."], "pairs": [], "w": 2000, "h": 1125}, {"p": 31, "sec": "U", "img": "p31.webp", "lines": ["-Insertion of Supinator", "muscle.", "-Insertion of Biceps", "Brachii muscle."], "pairs": [["Biceps brachii", "Musculocutaneous nerve."]], "w": 2000, "h": 1125}, {"p": 32, "sec": "U", "img": "p32.webp", "lines": ["-Origin of Radial head of Flexor", "Digitorum Superficialis muscle.", "-Origin of Flexor Pollicis", "Longus muscle.", "-Insertion of Pronator", "Quadratus muscle."], "pairs": [["Flexor Digitorum Superficialis", "Median nerve"], ["Pronator quadratus", "Ant. Interosseous nerve"]], "w": 2000, "h": 1125}, {"p": 33, "sec": "U", "img": "p33.webp", "lines": ["-Insertion of Brachioradialis muscle.", "-Insertion of Pronator teres muscle."], "pairs": [["Brachioradialis", "Radial nerve."], ["Pronator teres", "Median nerve"]], "w": 2000, "h": 1125}, {"p": 34, "sec": "U", "img": "p34.webp", "lines": ["-Origin of Abductor Pollicis Longus muscle.", "-Origin of Extensor Pollicis brevis", "muscle."], "pairs": [], "w": 2000, "h": 1125}, {"p": 39, "sec": "L", "img": "p39.webp", "lines": ["Origin of Straight head of rectus femoris", "Origin of Sartorius"], "pairs": [["Sartorius muscle", "Femoral nerve"]], "w": 2000, "h": 1125}, {"p": 40, "sec": "L", "img": "p40.webp", "lines": ["Origin of reflected head of", "rectus femoris", "Origin of tensor fascia lata"], "pairs": [["Tensor fascia lata", "Superior gluteal nerve"]], "w": 2000, "h": 1125}, {"p": 41, "sec": "L", "img": "p41.webp", "lines": ["Origin of Gluteus", "Maximus", "Origin of Gluteus", "medius", "Origin of Gluteus", "Minimus"], "pairs": [["Gluteus maximus", "inferior gluteal nerve"], ["Gluteus medius", "Superior gluteal nerve"], ["Gluteus minimus", "Superior gluteal nerve"]], "w": 2000, "h": 1125}, {"p": 42, "sec": "L", "img": "p42.webp", "lines": ["Origin of adductor", "magnus", "N.S. sciatic nerve (tibial part) (L5; S1, S2)", "Origin of common head of", "biceps femoris (long head)", "and semitendinosus", "origin of", "semimembranosus"], "pairs": [["Adductor magnus", "pubic part: obturator nerve Ischial part: Tibial part of the sciatic nerve (L5; S1, S2)"], ["Semitendinosus", "sciatic nerve (tibial part) (L5; S1, S2)"], ["semimembranosus", "sciatic nerve (tibial part)"], ["Biceps femoris", "long head: from the tibial part of sciatic nerve short head: from common peroneal part of sciatic nerve"]], "w": 2000, "h": 1125}, {"p": 43, "sec": "L", "img": "p43.webp", "lines": ["Origin of Obturator internus"], "pairs": [["Obturator internus", "Nerve to Obturator internus"]], "w": 2000, "h": 1125}, {"p": 44, "sec": "L", "img": "p44.webp", "lines": ["Origin of Adductor longus", "Origin of adductor brevis", "Origin of gracilis"], "pairs": [["Gracilis", "obturator nerve"], ["Adductor longus", "obturator nerve"], ["Adductor brevis", "obturator nerve"]], "w": 2000, "h": 1125}, {"p": 45, "sec": "L", "img": "p45.webp", "lines": ["Origin of Quadratus femoris", "Origin of pectineus"], "pairs": [["Pectineus", "Femoral nerve obturator nerve"], ["Quadratus femoris", "Nerve to Quadratus femoris (L4,5. S1)"]], "w": 2000, "h": 1125}, {"p": 47, "sec": "L", "img": "p47.webp", "lines": ["Insertion of deep ¼", "Gluteus Maximus", "Insertion of Gluteus", "medius", "Insertion of Gluteus", "Minimus"], "pairs": [["Gluteus maximus", "inferior gluteal nerve"], ["Gluteus medius", "Superior gluteal nerve"], ["Gluteus minimus", "Superior gluteal nerve"]], "w": 2000, "h": 1125}, {"p": 48, "sec": "L", "img": "p48.webp", "lines": ["Insertion of Quadratus", "femoris", "Insertion of Piriformis", "Insertion of obturator", "internus"], "pairs": [["Obturator internus", "Nerve to Obturator internus"], ["Quadratus femoris", "Nerve to Quadratus femoris (L4,5. S1)"], ["Piriformis", "Nerve to piriformis (S1,S2)"]], "w": 2000, "h": 1125}, {"p": 49, "sec": "L", "img": "p49.webp", "lines": ["Origin of Vastus intermedius", "insertion of Adductor longus"], "pairs": [["Adductor longus", "obturator nerve"]], "w": 2000, "h": 1125}, {"p": 50, "sec": "L", "img": "p50.webp", "lines": ["Origin of Plantaris", "insertion of ischial part", "adductor Magnus", "N.s: Sciatic n. (tibial part )", "Origin of medial head of", "gastrocnemius"], "pairs": [["Adductor magnus", "pubic part: obturator nerve Ischial part: Tibial part of the sciatic nerve (L5; S1, S2)"], ["Gastrocnemius", "Tibial nerve"], ["Plantaris", "Tibial nerve"]], "w": 2000, "h": 1125}, {"p": 51, "sec": "L", "img": "p51.webp", "lines": ["Origin of lateral head of", "gastrocnemius", "Origin of popliteus"], "pairs": [["Gastrocnemius", "Tibial nerve"], ["popliteus", "Tibial nerve"]], "w": 2000, "h": 1125}, {"p": 52, "sec": "L", "img": "p52.webp", "lines": ["Tibia &", "Fibula"], "pairs": [], "w": 2000, "h": 1125}, {"p": 53, "sec": "L", "img": "p53.webp", "lines": ["Insertion of Sartorius, gracilis", "and semitendinosus (SGS)", "Insertion of", "Ligamentum patellae", "Insertion of", "semimembranosus"], "pairs": [["Sartorius muscle", "Femoral nerve"], ["Gracilis", "obturator nerve"], ["Semitendinosus", "sciatic nerve (tibial part) (L5; S1, S2)"], ["semimembranosus", "sciatic nerve (tibial part)"]], "w": 2000, "h": 1125}, {"p": 54, "sec": "L", "img": "p54.webp", "lines": ["Origin of Soleus muscle", "insertion of popliteus"], "pairs": [["popliteus", "Tibial nerve"], ["Soleus", "Tibial nerve"]], "w": 2000, "h": 1125}, {"p": 55, "sec": "L", "img": "p55.webp", "lines": ["Origin of Tibialis anterior", "Origin of Flexor digitorum", "longus", "Origin of Tibialis posterior"], "pairs": [["Tibialis anterior", "Deep Peroneal nerve"], ["Flexor digitorum longus", "Tibial Nerve"], ["Tibialis posterior", "Tibial Nerve"]], "w": 2000, "h": 1125}, {"p": 56, "sec": "L", "img": "p56.webp", "lines": ["insertion of Biceps femoris", "Origin of Soleus"], "pairs": [["Biceps femoris", "long head: from the tibial part of sciatic nerve short head: from common peroneal part of sciatic nerve"], ["Soleus", "Tibial nerve"]], "w": 2000, "h": 1125}, {"p": 57, "sec": "L", "img": "p57.webp", "lines": ["Origin of Peroneus longus", "Origin of Peroneus brevis"], "pairs": [["Peroneus longus", "Superficial peroneal nerve"], ["Peroneus brevis", "Superficial peroneal nerve"]], "w": 2000, "h": 1125}];
+const AR = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+const toAr = (n) => String(n).split("").map((d) => AR[+d] ?? d).join("");
+const app = document.getElementById("app");
+const topbar = document.getElementById("topbar");
+const counterEl = document.getElementById("counter");
+const revealedEl = document.getElementById("revealed");
+const progressEl = document.getElementById("progress");
+let state = { started:false, pos:0, revealed:{} };
+try { const raw = localStorage.getItem("msk-rev2"); if (raw) state = Object.assign(state, JSON.parse(raw)); } catch(e){}
+function save(){ try{ localStorage.setItem("msk-rev2", JSON.stringify(state)); }catch(e){} }
+
+function head(){
+  topbar.hidden = !state.started;
+  if(!state.started) return;
+  const total = ITEMS.length;
+  counterEl.textContent = "صورة " + toAr(Math.min(state.pos+1,total)) + " من " + toAr(total);
+  revealedEl.textContent = "اتكشف " + toAr(Object.keys(state.revealed).length);
+  progressEl.style.width = Math.round((state.pos/total)*100) + "%";
+}
+
+function startScreen(){
+  topbar.hidden = true;
+  const bones = ITEMS.length;
+  app.innerHTML =
+    '<section class="hero">' +
+      '<span class="badge">ملف المراجعة MSK-2026</span>' +
+      '<h1>اكتب على الصورة<br>وصحّح لنفسك</h1>' +
+      '<p>صورة العظمة قدامك، تكتب عليها العضلات والعصب المغذي بصبعك، وبعدين تدوس «شوف الإجابة» تقارن بملفك.</p>' +
+      '<div class="stats">' +
+        '<div class="stat"><b>' + toAr(bones) + '</b><span>صورة</span></div>' +
+        '<div class="stat"><b>علوي وسفلي</b><span>نفس ترتيب الملف</span></div>' +
+        '<div class="stat"><b>بدون تصحيح</b><span>إنت اللي تحكم</span></div>' +
+      '</div>' +
+      '<button class="btn" id="begin">ابدأ</button>' +
+      '<div class="encouragement">الكتابة على الصورة مش بتتصحح لوحدها — إنت اللي تقارن بإجابتك.</div>' +
+      '<div class="foot">كل حاجة على تليفونك — مفيش تسجيل ولا حاجة بتطلع من الجهاز.</div>' +
+    '</section>';
+  document.getElementById("begin").onclick = () => { state = {started:true,pos:0,revealed:{}}; save(); render(); };
+}
+
+function itemScreen(){
+  head();
+  const it = ITEMS[state.pos];
+  const isRev = !!state.revealed[it.p];
+  const secLabel = it.sec === "U" ? "الطرف العلوي" : "الطرف السفلي";
+  const secEn = it.sec === "U" ? "Upper Limb" : "Lower Limb";
+  const pairs = it.pairs || [];
+
+  let ansHtml = "";
+  if (isRev){
+    let blocks = "";
+    (it.lines||[]).forEach((l)=>{
+      blocks += '<div class="ansblock"><div class="lbl">' + esc(l) + '</div></div>';
+    });
+    let plist = "";
+    pairs.forEach((p)=>{ plist += '<li><b>' + esc(p[0]) + '</b> — ' + esc(p[1]) + '</li>'; });
+    ansHtml =
+      '<div class="answer"><h2>الإجابة ✓</h2>' +
+        '<div class="label">اللي مكتوب في صفحتك</div>' + blocks +
+        (plist ? '<div class="label">والعصب المغذي من جدول ملفك</div><ul class="pairs">' + plist + '</ul>' : '') +
+        (pairs.length ? '' : '<div class="muted" style="margin-top:8px">الصفحة دي مفيهاش عصب مكتوب، والصورة اللي في ملفك هي المرجع.</div>') +
+      '</div>' +
+      '<button class="btn" id="next">' + (state.pos+1>=ITEMS.length ? "شوف كل الصور" : "الصورة اللي بعدها") + '</button>';
+  } else {
+    ansHtml = '<button class="btn" id="reveal">شوف الإجابة</button>';
+  }
+
+  app.innerHTML =
+    '<section class="card">' +
+      '<div class="band"><span>' + secLabel + '</span><span>' + secEn + '</span></div>' +
+      '<div class="stage" id="stage">' +
+        '<div class="loading" id="loading">بتحميل الصورة…</div>' +
+        '<img id="bone" alt="صورة العظمة" src="' + it.img + '">' +
+        '<canvas id="pad"></canvas>' +
+      '</div>' +
+      '<div class="hint">اكتب على الصورة بصبعك — الخربشة بتفضل على جهازك بس.</div>' +
+      '<div class="tools">' +
+        '<button class="btn ghost small" id="clear">امسح الخربشة</button>' +
+        '<button class="btn ghost small" id="pen">القلم: رفيع</button>' +
+      '</div>' +
+      ansHtml +
+    '</section>' +
+    '<div class="foot">صورة ' + toAr(state.pos+1) + ' من ' + toAr(ITEMS.length) + ' — صفحة ' + toAr(it.p) + ' في ملفك</div>';
+
+  setupCanvas();
+  const rev = document.getElementById("reveal");
+  if (rev) rev.onclick = () => { state.revealed[it.p] = 1; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); };
+  const nxt = document.getElementById("next");
+  if (nxt) nxt.onclick = () => {
+    if (state.pos+1 >= ITEMS.length) { state.pos = ITEMS.length; save(); render(); return; }
+    state.pos++; save(); render(); window.scrollTo({top:0,behavior:"smooth"});
+  };
+}
+
+let penSizes=[3,6,10], penIdx=0, drawing=false;
+function setupCanvas(){
+  const stage = document.getElementById("stage");
+  const img = document.getElementById("bone");
+  const cv = document.getElementById("pad");
+  const ld = document.getElementById("loading");
+  const fit = () => {
+    const r = stage.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const dpr = Math.min(window.devicePixelRatio||1, 3);
+    const data = cv.width ? cv.toDataURL() : null;
+    cv.width = Math.round(r.width*dpr);
+    cv.height = Math.round(r.height*dpr);
+    const ctx = cv.getContext("2d");
+    ctx.scale(dpr,dpr);
+    ctx.lineCap="round"; ctx.lineJoin="round"; ctx.strokeStyle="#e11d48";
+    if (data){ const im=new Image(); im.onload=()=>ctx.drawImage(im,0,0,cv.width,cv.height); im.src=data; }
+  };
+  if (img.complete && img.naturalWidth) { if (ld) ld.remove(); fit(); }
+  else {
+    img.addEventListener("load", () => { if (ld) ld.remove(); fit(); }, {once:true});
+    img.addEventListener("error", () => { if (ld) ld.textContent = "الصورة مش راضية تحمل — جرّب تشوف نت"; }, {once:true});
+  }
+  const ctx = () => cv.getContext("2d");
+  const pos = (e) => { const r = cv.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; };
+  cv.addEventListener("pointerdown", (e)=>{ drawing=true; cv.setPointerCapture(e.pointerId); const p=pos(e);
+    const c=ctx(); c.lineWidth=penSizes[penIdx]; c.beginPath(); c.moveTo(p.x,p.y); c.lineTo(p.x+0.1,p.y); c.stroke(); });
+  cv.addEventListener("pointermove", (e)=>{ if(!drawing) return; const p=pos(e); const c=ctx(); c.lineWidth=penSizes[penIdx];
+    c.lineTo(p.x,p.y); c.stroke(); });
+  cv.addEventListener("pointerup", ()=>{ drawing=false; });
+  cv.addEventListener("pointercancel", ()=>{ drawing=false; });
+  const clr = document.getElementById("clear");
+  if (clr) clr.onclick = () => { const c=ctx(); c.clearRect(0,0,cv.width,cv.height); };
+  const pen = document.getElementById("pen");
+  if (pen) pen.onclick = () => { penIdx = (penIdx+1)%penSizes.length; pen.textContent = "القلم: " + ["رفيع","وسط","تخين"][penIdx]; };
+  window.addEventListener("resize", fit, {once:true});
+}
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+function reviewScreen(){
+  topbar.hidden = true;
+  let list = "";
+  ITEMS.forEach((it)=>{
+    const pairs = (it.pairs||[]).map((p)=>'<div class="v"><b>'+esc(p[0])+'</b> — '+esc(p[1])+'</div>').join("");
+    const lines = (it.lines||[]).map((l)=>'<div class="m">'+esc(l)+'</div>').join("");
+    list += '<li><span class="n">'+toAr(it.p)+'</span>'+lines+pairs+'</li>';
+  });
+  app.innerHTML =
+    '<section class="card" style="text-align:center">' +
+      '<h2 style="margin:0;font-size:22px">كل الصور وإجاباتها</h2>' +
+      '<p class="muted">راجع اللي حسّيت إنك غلطت فيه، وبعدها ارجع للصور تاني.</p>' +
+      '<button class="btn" id="again">ابدأ من الأول</button>' +
+      '<div class="encouragement">بالتوفيق يا دكتور 🩵</div>' +
+    '</section>' +
+    '<ul class="review">' + list + '</ul>';
+  document.getElementById("again").onclick = () => { state = {started:false,pos:0,revealed:{}}; save(); render(); };
+}
+
+function render(){
+  if (!state.started) return startScreen();
+  if (state.pos >= ITEMS.length) return reviewScreen();
+  itemScreen();
+}
+render();
+</script>
+</body>
+</html>
